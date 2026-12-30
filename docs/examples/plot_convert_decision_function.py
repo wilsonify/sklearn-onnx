@@ -35,7 +35,7 @@ from sklearn.linear_model import LogisticRegression
 
 iris = load_iris()
 X, y = iris.data, iris.target
-X_train, X_test, y_train, y_test = train_test_split(X, y)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
 clr = LogisticRegression(max_iter=500)
 clr.fit(X_train, y_train)
 print(clr)

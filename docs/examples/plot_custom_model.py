@@ -88,7 +88,7 @@ class PredictableTSNE(BaseEstimator, TransformerMixin):
         if estimator is None:
             estimator = KNeighborsRegressor()
         if transformer is None:
-            transformer = TSNE()
+            transformer = TSNE(random_state=0)
         self.estimator = estimator
         self.transformer = transformer
         self.keep_tsne_outputs = keep_tsne_outputs
@@ -220,10 +220,10 @@ Xd = digits.data
 yd = digits.target
 imgs = digits.images
 n_samples, n_features = Xd.shape
-n_samples, n_features
+print(n_samples, n_features)
 
 X_train, X_test, y_train, y_test, imgs_train, imgs_test = train_test_split(
-    Xd, yd, imgs)
+    Xd, yd, imgs, random_state=0)
 
 tsne = TSNE(n_components=2, init='pca', random_state=0)
 

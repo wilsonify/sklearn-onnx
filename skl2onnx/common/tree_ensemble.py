@@ -138,7 +138,7 @@ def add_node(attr_pairs, is_classifier, tree_id, tree_weight, node_id,
         # need convert them to probabilities by doing a normalization.
         if leaf_weights_are_counts:
             s = sum(flattened_weights)
-            factor /= float(s) if s != 0. else 1.
+            factor /= float(s) if not np.isclose(s, 0.) else 1.
         flattened_weights = [w * factor for w in flattened_weights]
         if len(flattened_weights) == 2 and is_classifier:
             flattened_weights = [flattened_weights[1]]

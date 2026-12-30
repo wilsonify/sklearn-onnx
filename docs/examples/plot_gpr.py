@@ -39,8 +39,8 @@ from skl2onnx import convert_sklearn
 
 bost = load_boston()
 X, y = bost.data, bost.target
-X_train, X_test, y_train, y_test = train_test_split(X, y)
-gpr = GaussianProcessRegressor(DotProduct() + RBF(), alpha=1.)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=0)
+gpr = GaussianProcessRegressor(DotProduct() + RBF(), alpha=1., random_state=0)
 gpr.fit(X_train, y_train)
 print(gpr)
 

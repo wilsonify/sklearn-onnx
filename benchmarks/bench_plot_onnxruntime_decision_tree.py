@@ -34,7 +34,7 @@ from onnxruntime import InferenceSession
 
 def fcts_model(X, y, max_depth):
     "DecisionTreeClassifier."
-    rf = DecisionTreeClassifier(max_depth=max_depth)
+    rf = DecisionTreeClassifier(max_depth=max_depth, random_state=0)
     rf.fit(X, y)
 
     initial_types = [('X', FloatTensorType([None, X.shape[1]]))]

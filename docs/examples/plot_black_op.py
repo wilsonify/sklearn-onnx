@@ -34,8 +34,8 @@ from sklearn.model_selection import train_test_split
 from skl2onnx import to_onnx
 
 data = load_iris()
-X_train, X_test = train_test_split(data.data)
-model = GaussianMixture()
+X_train, X_test = train_test_split(data.data, random_state=0)
+model = GaussianMixture(random_state=0)
 model.fit(X_train)
 
 ###################################

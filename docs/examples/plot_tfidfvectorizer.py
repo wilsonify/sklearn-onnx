@@ -111,7 +111,7 @@ pipeline = Pipeline([
 
             ('body_bow', Pipeline([
                 ('tfidf', TfidfVectorizer()),
-                ('best', TruncatedSVD(n_components=50)),
+                ('best', TruncatedSVD(n_components=50, random_state=0)),
             ]), 1),
 
             # Removed from the original example as

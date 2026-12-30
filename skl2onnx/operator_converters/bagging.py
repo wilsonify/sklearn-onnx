@@ -97,7 +97,7 @@ def convert_sklearn_bagging_classifier(scope, operator, container):
 
     bagging_op = operator.raw_operator
     if (not (isinstance(bagging_op.max_features, float) and
-             bagging_op.max_features == 1.0)):
+             abs(bagging_op.max_features - 1.0) < 1e-9)):
         raise NotImplementedError(
             "Not default values for max_features is "
             "not supported with BaggingClassifier yet. "
@@ -160,7 +160,7 @@ def convert_sklearn_bagging_regressor(scope, operator, container):
     """
     bagging_op = operator.raw_operator
     if (not (isinstance(bagging_op.max_features, float) and
-             bagging_op.max_features == 1.0)):
+             abs(bagging_op.max_features - 1.0) < 1e-9)):
         raise NotImplementedError(
             "Not default values for max_features is "
             "not supported with BaggingRegressor yet. "

@@ -44,7 +44,7 @@ def predict_with_onnxruntime(onx, X):
 
 
 X = np.arange(20).reshape(10, 2)
-tr = KMeans(n_clusters=2)
+tr = KMeans(n_clusters=2, random_state=0)
 tr.fit(X)
 
 onx = convert_sklearn(
@@ -57,7 +57,7 @@ print(predict_with_onnxruntime(onx, X))
 # :class:`FloatTensorType` anymore.
 
 X = np.arange(20).reshape(10, 2)
-tr = KMeans(n_clusters=2)
+tr = KMeans(n_clusters=2, random_state=0)
 tr.fit(X)
 
 onx = to_onnx(tr, X.astype(np.float32), target_opset=12)
@@ -70,7 +70,7 @@ print(predict_with_onnxruntime(onx, X))
 # inheriting from :class:`OnnxOperatorMixin`.
 
 X = np.arange(20).reshape(10, 2)
-tr = KMeans(n_clusters=2)
+tr = KMeans(n_clusters=2, random_state=0)
 tr.fit(X)
 
 tr_mixin = wrap_as_onnx_mixin(tr)
@@ -83,7 +83,7 @@ print(predict_with_onnxruntime(onx, X))
 # before fitting the model.
 
 X = np.arange(20).reshape(10, 2)
-tr = wrap_as_onnx_mixin(KMeans(n_clusters=2))
+tr = wrap_as_onnx_mixin(KMeans(n_clusters=2, random_state=0))
 tr.fit(X)
 
 onx = tr.to_onnx(X.astype(np.float32))
@@ -132,7 +132,7 @@ class CustomOpTransformer(BaseEstimator, TransformerMixin,
 
 
 X = np.arange(20).reshape(10, 2)
-tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2))
+tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2, random_state=0))
 tr.fit(X)
 
 onx = convert_sklearn(
@@ -144,7 +144,7 @@ print(predict_with_onnxruntime(onx, X))
 # Way 2
 
 X = np.arange(20).reshape(10, 2)
-tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2))
+tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2, random_state=0))
 tr.fit(X)
 
 onx = to_onnx(tr, X.astype(np.float32), target_opset=12)
@@ -154,7 +154,7 @@ print(predict_with_onnxruntime(onx, X))
 # Way 3
 
 X = np.arange(20).reshape(10, 2)
-tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2))
+tr = make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2, random_state=0))
 tr.fit(X)
 
 tr_mixin = wrap_as_onnx_mixin(tr)
@@ -167,7 +167,7 @@ print(predict_with_onnxruntime(onx, X))
 
 X = np.arange(20).reshape(10, 2)
 tr = wrap_as_onnx_mixin(
-    make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2)),
+    make_pipeline(CustomOpTransformer(), KMeans(n_clusters=2, random_state=0)),
     target_opset=12)
 
 tr.fit(X)

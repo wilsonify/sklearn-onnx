@@ -58,14 +58,8 @@ def convert_kernel_diag(kernel, X, output_names=None, dtype=None,
     if isinstance(kernel, (RBF, ExpSineSquared, RationalQuadratic)):
         onnx_zeros = _zero_vector_of_size(X, keepdims=0, dtype=dtype,
                                           op_version=op_version)
-        if isinstance(kernel, RBF):
-            return OnnxAdd(onnx_zeros,
-                           np.array([1], dtype=dtype),
-                           output_names=output_names,
-                           op_version=op_version)
-        else:
-            return OnnxAdd(onnx_zeros, np.array([1], dtype=dtype),
-                           output_names=output_names, op_version=op_version)
+        return OnnxAdd(onnx_zeros, np.array([1], dtype=dtype),
+                       output_names=output_names, op_version=op_version)
 
     if isinstance(kernel, DotProduct):
         t_sigma_0 = py_make_float_array(kernel.sigma_0 ** 2, dtype=dtype)

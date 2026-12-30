@@ -42,7 +42,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 logistic = LogisticRegression()
-pca = PCA()
+pca = PCA(random_state=0)
 pipe = Pipeline(steps=[('pca', pca), ('logistic', logistic)])
 
 digits = datasets.load_digits()
@@ -66,7 +66,7 @@ print(pipe.predict_proba(X_digits[:2]))
 onx_pred = sess.run(None, {'input': X_digits[:2].astype(np.float32)})[1]
 df = pd.DataFrame(onx_pred)
 print("onnx predict_proba")
-print(df.values)
+print(df.to_numpy())
 
 ###############################################
 # Comparing outputs

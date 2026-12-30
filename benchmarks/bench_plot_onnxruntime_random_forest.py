@@ -34,7 +34,7 @@ from onnxruntime import InferenceSession
 
 def fcts_model(X, y, max_depth, n_estimators):
     "RandomForestClassifier."
-    rf = RandomForestClassifier(max_depth=max_depth, n_estimators=n_estimators)
+    rf = RandomForestClassifier(max_depth=max_depth, n_estimators=n_estimators, random_state=0)
     rf.fit(X, y)
 
     initial_types = [('X', FloatTensorType([None, X.shape[1]]))]

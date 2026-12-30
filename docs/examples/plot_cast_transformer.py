@@ -67,7 +67,7 @@ Xi_test = Xi_test.astype(np.float32)
 
 model1 = Pipeline([
     ('scaler', StandardScaler()),
-    ('dt', DecisionTreeRegressor(max_depth=max_depth))
+    ('dt', DecisionTreeRegressor(max_depth=max_depth, random_state=0))
 ])
 model1.fit(Xi_train, yi_train)
 exp1 = model1.predict(Xi_test)
@@ -126,7 +126,7 @@ model2 = Pipeline([
     ('cast64', CastTransformer(dtype=np.float64)),
     ('scaler', StandardScaler()),
     ('cast', CastTransformer()),
-    ('dt', DecisionTreeRegressor(max_depth=max_depth))
+    ('dt', DecisionTreeRegressor(max_depth=max_depth, random_state=0))
 ])
 
 model2.fit(Xi_train, yi_train)
