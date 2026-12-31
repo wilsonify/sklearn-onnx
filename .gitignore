@@ -31,6 +31,7 @@ coverage.xml
 __dump_data/
 junit/
 docs/auto_examples
+docs/_build/
 docs/examples/graph*.*
 docs/examples/*.onnx
 docs/examples/pipeline*.dot*
